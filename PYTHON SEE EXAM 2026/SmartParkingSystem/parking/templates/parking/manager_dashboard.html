@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logout {
+            background: #ef4444;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Smart Parking Manager - Admin</h2>
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <h2>Manager Dashboard</h2>
+
+    <h3>Currently Parked Vehicles</h3>
+
+    <table>
+        <tr>
+            <th>Vehicle Number</th>
+            <th>Vehicle Type</th>
+            <th>Parking Slot</th>
+            <th>Entry Time</th>
+        </tr>
+
+        {% for vehicle in parked_vehicles %}
+        <tr>
+            <td>{{ vehicle.vehicle_number }}</td>
+            <td>{{ vehicle.vehicle_type }}</td>
+            <td>{{ vehicle.parking_slot.slot_number }}</td>
+            <td>{{ vehicle.entry_time }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="empty">No vehicles are currently parked.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
